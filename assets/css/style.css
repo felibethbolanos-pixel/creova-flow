@@ -293,6 +293,13 @@ button, input, select, textarea {
     border-radius: 18px;
 }
 
+#offerForm {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
 .modal-header,
 .modal-footer {
     border-color: var(--cf-border);
