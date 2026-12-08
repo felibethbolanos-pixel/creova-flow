@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/landing.css?v=16">
+    <link rel="stylesheet" href="assets/css/landing.css?v=17">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon-192.png">
 
@@ -32,79 +32,64 @@
 
     <div class="container">
 
-        <div class="navbar-top">
+        <a class="navbar-brand" href="#inicio">
+            Creova <span class="brand-dot">Flow.</span>
+        </a>
 
-            <a class="navbar-brand" href="#inicio">
-                Creova <span class="brand-dot">Flow.</span>
-            </a>
+        <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Abrir navegación">
 
-            <nav class="site-breadcrumb" aria-label="Breadcrumb">
-                <ol id="siteBreadcrumb">
-                    <li>
-                        <a href="#inicio">Inicio</a>
-                    </li>
-                    <li id="breadcrumbCurrent" aria-current="page">
-                        Inicio
-                    </li>
-                </ol>
-            </nav>
+            <span class="navbar-toggler-icon"></span>
 
-            <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#menu"
-                aria-controls="menu"
-                aria-expanded="false"
-                aria-label="Abrir navegación">
-
-                <span class="navbar-toggler-icon"></span>
-
-            </button>
-
-        </div>
+        </button>
 
         <div class="collapse navbar-collapse" id="menu">
 
             <ul class="navbar-nav mx-auto">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#inicio" data-crumb="Inicio">
+                    <a class="nav-link" href="#inicio">
                         Inicio
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#portafolio" data-crumb="Portafolio">
+                    <a class="nav-link" href="#portafolio">
                         Portafolio
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#servicios" data-crumb="Servicios">
+                    <a class="nav-link" href="#servicios">
                         Servicios
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#quienes-somos" data-crumb="Quiénes somos">
+                    <a class="nav-link" href="#quienes-somos">
                         Quiénes somos
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#proceso" data-crumb="Proceso">
+                    <a class="nav-link" href="#proceso">
                         Proceso
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#planes" data-crumb="Planes">
+                    <a class="nav-link" href="#planes">
                         Planes
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#contacto" data-crumb="Contáctanos">
+                    <a class="nav-link" href="#contacto">
                         Contáctanos
                     </a>
                 </li>
@@ -1437,58 +1422,6 @@
     }
 
     (function () {
-        const current = document.getElementById("breadcrumbCurrent");
-        const labels = {
-            inicio: "Inicio",
-            portafolio: "Portafolio",
-            servicios: "Servicios",
-            "quienes-somos": "Quiénes somos",
-            proceso: "Proceso",
-            planes: "Planes",
-            contacto: "Contáctanos"
-        };
-        const sections = Object.keys(labels)
-            .map(id => document.getElementById(id))
-            .filter(Boolean);
-
-        function setCrumb(label) {
-            if (current) {
-                current.textContent = label;
-            }
-        }
-
-        function fromHash() {
-            const id = (location.hash || "#inicio").replace("#", "");
-            setCrumb(labels[id] || "Inicio");
-        }
-
-        document.querySelectorAll(".nav-link[data-crumb]").forEach(link => {
-            link.addEventListener("click", () => {
-                setCrumb(link.getAttribute("data-crumb") || "Inicio");
-            });
-        });
-
-        window.addEventListener("hashchange", fromHash);
-
-        if ("IntersectionObserver" in window && sections.length) {
-            const observer = new IntersectionObserver(entries => {
-                const visible = entries
-                    .filter(entry => entry.isIntersecting)
-                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-                if (visible && visible.target && labels[visible.target.id]) {
-                    setCrumb(labels[visible.target.id]);
-                }
-            }, {
-                rootMargin: "-30% 0px -55% 0px",
-                threshold: [0.15, 0.35, 0.55]
-            });
-
-            sections.forEach(section => observer.observe(section));
-        }
-
-        fromHash();
-
         const form = document.getElementById("contactForm");
         const alertBox = document.getElementById("contactFormAlert");
 
