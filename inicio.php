@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/landing.css?v=14">
+    <link rel="stylesheet" href="assets/css/landing.css?v=16">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon-192.png">
 
@@ -32,59 +32,80 @@
 
     <div class="container">
 
-        <a class="navbar-brand" href="#inicio">
-            Creova <span class="brand-dot">Flow.</span>
-        </a>
+        <div class="navbar-top">
 
-        <button class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#menu"
-            aria-controls="menu"
-            aria-expanded="false"
-            aria-label="Abrir navegación">
+            <a class="navbar-brand" href="#inicio">
+                Creova <span class="brand-dot">Flow.</span>
+            </a>
 
-            <span class="navbar-toggler-icon"></span>
+            <nav class="site-breadcrumb" aria-label="Breadcrumb">
+                <ol id="siteBreadcrumb">
+                    <li>
+                        <a href="#inicio">Inicio</a>
+                    </li>
+                    <li id="breadcrumbCurrent" aria-current="page">
+                        Inicio
+                    </li>
+                </ol>
+            </nav>
 
-        </button>
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Abrir navegación">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+        </div>
 
         <div class="collapse navbar-collapse" id="menu">
 
             <ul class="navbar-nav mx-auto">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#inicio">
+                    <a class="nav-link" href="#inicio" data-crumb="Inicio">
                         Inicio
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#portafolio">
+                    <a class="nav-link" href="#portafolio" data-crumb="Portafolio">
                         Portafolio
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#servicios">
+                    <a class="nav-link" href="#servicios" data-crumb="Servicios">
                         Servicios
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#empresa">
-                        Empresa
+                    <a class="nav-link" href="#quienes-somos" data-crumb="Quiénes somos">
+                        Quiénes somos
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#proceso">
+                    <a class="nav-link" href="#proceso" data-crumb="Proceso">
                         Proceso
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#planes">
+                    <a class="nav-link" href="#planes" data-crumb="Planes">
                         Planes
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contacto" data-crumb="Contáctanos">
+                        Contáctanos
                     </a>
                 </li>
 
@@ -552,7 +573,7 @@
 </section>
 
 
-<section id="empresa"
+<section id="quienes-somos"
     class="section about-section">
 
     <div class="container">
@@ -560,7 +581,7 @@
         <div class="section-header">
 
             <span class="section-label">
-                03 / Empresa
+                03 / Quiénes somos
             </span>
 
             <h2>
@@ -731,6 +752,141 @@
                     </article>
 
                 </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="about-values team-block">
+
+            <div class="section-header about-values-header">
+
+                <span class="section-label">
+                    Equipo fundador
+                </span>
+
+                <h3>
+                    Las personas detrás
+                    de Creova Flow.
+                </h3>
+
+            </div>
+
+            <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <article class="team-card">
+
+                    <div class="team-photo">
+                        <img src="assets/images/team-felibeth.jpg"
+                            alt="Felibeth Bolaños Altamirano"
+                            loading="lazy">
+                    </div>
+
+                    <span class="team-role">
+                        Directora general y fundadora
+                    </span>
+
+                    <h3>
+                        Felibeth Bolaños Altamirano
+                    </h3>
+
+                    <p>
+                        Lidera la visión de Creova Flow, la
+                        estrategia de cada proyecto y la
+                        relación con clientes y aliados.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <article class="team-card">
+
+                    <div class="team-photo">
+                        <img src="assets/images/team-valeria.jpg"
+                            alt="Valeria Pérez Tecayehuatl"
+                            loading="lazy">
+                    </div>
+
+                    <span class="team-role">
+                        Directora creativa
+                    </span>
+
+                    <h3>
+                        Valeria Pérez Tecayehuatl
+                    </h3>
+
+                    <p>
+                        Define la identidad visual, el diseño
+                        de imagen y el lenguaje creativo de
+                        las campañas y entregables.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <article class="team-card">
+
+                    <div class="team-photo">
+                        <img src="assets/images/team-cesar.jpg"
+                            alt="César Delgado Hernández"
+                            loading="lazy">
+                    </div>
+
+                    <span class="team-role">
+                        Desarrollador full stack
+                    </span>
+
+                    <h3>
+                        César Delgado Hernández
+                    </h3>
+
+                    <p>
+                        Construye la plataforma, las
+                        experiencias web progresivas y las
+                        herramientas que sostienen el flujo
+                        de trabajo.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <article class="team-card">
+
+                    <div class="team-photo">
+                        <img src="assets/images/team-alejandro.jpg"
+                            alt="Alejandro Acametitla Hernández"
+                            loading="lazy">
+                    </div>
+
+                    <span class="team-role">
+                        Productor audiovisual
+                    </span>
+
+                    <h3>
+                        Alejandro Acametitla Hernández
+                    </h3>
+
+                    <p>
+                        Coordina video, audio y animación
+                        para convertir cada idea en contenido
+                        listo para publicar.
+                    </p>
+
+                </article>
+
+            </div>
 
             </div>
 
@@ -1090,42 +1246,115 @@
 </section>
 
 <section id="contacto"
-    class="contact-section">
+    class="section contact-section">
 
     <div class="container">
 
-        <div class="contact-box">
+        <div class="section-header">
 
             <span class="section-label">
-                05 / Comencemos
+                06 / Contáctanos
             </span>
 
             <h2>
-                ¿Qué tienes en mente?
+                Cuéntanos tu idea.
             </h2>
 
             <p>
-
-                Cuéntanos sobre tu proyecto.
-                En Creova Flow podemos ayudarte
-                a transformar tus ideas en
-                experiencias digitales.
-
+                Escríbenos, llámanos o visita nuestra
+                ubicación. Respondemos con una propuesta
+                clara para tu proyecto.
             </p>
 
-            <a href="mailto:contacto@dxzsolution.com"
-                class="btn btn-light-custom">
+        </div>
 
-                Contactar a Creova Flow
 
-            </a>
+        <div class="row g-4 align-items-stretch">
 
-            <a href="acceso.php#registro"
-                class="btn btn-outline-custom ms-2">
+            <div class="col-lg-5">
 
-                Crear cuenta
+                <div class="contact-details">
 
-            </a>
+                    <article class="contact-detail">
+                        <span class="contact-detail-label">Correo</span>
+                        <a href="mailto:contacto@dxzsolution.com">contacto@dxzsolution.com</a>
+                        <a href="mailto:creovaflow@dxzsolution.com">creovaflow@dxzsolution.com</a>
+                    </article>
+
+                    <article class="contact-detail">
+                        <span class="contact-detail-label">Teléfono</span>
+                        <a href="tel:+522221234567">+52 222 123 4567</a>
+                        <a href="tel:+522229876543">+52 222 987 6543</a>
+                    </article>
+
+                    <article class="contact-detail">
+                        <span class="contact-detail-label">Ubicación</span>
+                        <p>
+                            Av. Juárez 1708, La Paz,<br>
+                            72160 Puebla, Pue., México
+                        </p>
+                    </article>
+
+                    <div class="contact-map">
+                        <iframe
+                            title="Ubicación de Creova Flow en Puebla"
+                            src="https://maps.google.com/maps?q=Av.%20Ju%C3%A1rez%201708%2C%20Puebla%2C%20Mexico&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen></iframe>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <form id="contactForm" class="contact-form" novalidate>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="contactName">Nombre</label>
+                            <input id="contactName" name="nombre" type="text" class="form-control" required autocomplete="name">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="contactEmail">Correo</label>
+                            <input id="contactEmail" name="correo" type="email" class="form-control" required autocomplete="email">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="contactPhone">Teléfono</label>
+                            <input id="contactPhone" name="telefono" type="tel" class="form-control" autocomplete="tel">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="contactSubject">Asunto</label>
+                            <input id="contactSubject" name="asunto" type="text" class="form-control" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="contactMessage">Mensaje</label>
+                            <textarea id="contactMessage" name="mensaje" class="form-control" rows="6" required></textarea>
+                        </div>
+
+                    </div>
+
+                    <p id="contactFormAlert" class="contact-form-alert d-none" role="status"></p>
+
+                    <div class="contact-form-actions">
+                        <button type="submit" class="btn btn-light-custom">
+                            Enviar mensaje
+                        </button>
+                        <a href="acceso.php#registro" class="btn btn-outline-custom">
+                            Crear cuenta
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
 
         </div>
 
@@ -1171,12 +1400,12 @@
                         Servicios
                     </a>
 
-                    <a href="#empresa">
-                        Empresa
+                    <a href="#quienes-somos">
+                        Quiénes somos
                     </a>
 
                     <a href="#contacto">
-                        Contacto
+                        Contáctanos
                     </a>
 
                 </div>
@@ -1206,6 +1435,99 @@
             navigator.serviceWorker.register("service-worker.js").catch(() => {});
         });
     }
+
+    (function () {
+        const current = document.getElementById("breadcrumbCurrent");
+        const labels = {
+            inicio: "Inicio",
+            portafolio: "Portafolio",
+            servicios: "Servicios",
+            "quienes-somos": "Quiénes somos",
+            proceso: "Proceso",
+            planes: "Planes",
+            contacto: "Contáctanos"
+        };
+        const sections = Object.keys(labels)
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
+
+        function setCrumb(label) {
+            if (current) {
+                current.textContent = label;
+            }
+        }
+
+        function fromHash() {
+            const id = (location.hash || "#inicio").replace("#", "");
+            setCrumb(labels[id] || "Inicio");
+        }
+
+        document.querySelectorAll(".nav-link[data-crumb]").forEach(link => {
+            link.addEventListener("click", () => {
+                setCrumb(link.getAttribute("data-crumb") || "Inicio");
+            });
+        });
+
+        window.addEventListener("hashchange", fromHash);
+
+        if ("IntersectionObserver" in window && sections.length) {
+            const observer = new IntersectionObserver(entries => {
+                const visible = entries
+                    .filter(entry => entry.isIntersecting)
+                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+                if (visible && visible.target && labels[visible.target.id]) {
+                    setCrumb(labels[visible.target.id]);
+                }
+            }, {
+                rootMargin: "-30% 0px -55% 0px",
+                threshold: [0.15, 0.35, 0.55]
+            });
+
+            sections.forEach(section => observer.observe(section));
+        }
+
+        fromHash();
+
+        const form = document.getElementById("contactForm");
+        const alertBox = document.getElementById("contactFormAlert");
+
+        if (form && alertBox) {
+            form.addEventListener("submit", event => {
+                event.preventDefault();
+
+                if (!form.checkValidity()) {
+                    alertBox.classList.remove("d-none", "is-ok");
+                    alertBox.classList.add("is-error");
+                    alertBox.textContent = "Completa los campos obligatorios para enviar el mensaje.";
+                    form.reportValidity();
+                    return;
+                }
+
+                const nombre = document.getElementById("contactName").value.trim();
+                const correo = document.getElementById("contactEmail").value.trim();
+                const telefono = document.getElementById("contactPhone").value.trim();
+                const asunto = document.getElementById("contactSubject").value.trim();
+                const mensaje = document.getElementById("contactMessage").value.trim();
+                const body = [
+                    "Nombre: " + nombre,
+                    "Correo: " + correo,
+                    "Teléfono: " + (telefono || "No indicado"),
+                    "",
+                    mensaje
+                ].join("\n");
+
+                window.location.href = "mailto:contacto@dxzsolution.com"
+                    + "?subject=" + encodeURIComponent("Creova Flow · " + asunto)
+                    + "&body=" + encodeURIComponent(body);
+
+                alertBox.classList.remove("d-none", "is-error");
+                alertBox.classList.add("is-ok");
+                alertBox.textContent = "Se abrió tu correo para enviar el mensaje. Si no se abre, escribe a contacto@dxzsolution.com.";
+                form.reset();
+            });
+        }
+    })();
 </script>
 
 </body>
