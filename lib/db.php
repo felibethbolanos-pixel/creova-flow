@@ -537,7 +537,7 @@ function flow_relax_request_offer($db)
 
 function flow_mail_types()
 {
-    return ['bienvenida', 'nueva_oferta', 'solicitud', 'suscripcion', 'cambio_estado', 'nuevo_usuario'];
+    return ['bienvenida', 'nueva_oferta', 'solicitud', 'suscripcion', 'cambio_estado', 'nuevo_usuario', 'contacto'];
 }
 
 function flow_ensure_mail_settings($db)

@@ -93,6 +93,13 @@ if ($action === 'logout') {
 }
 
 $result = flow_transaction(function ($db) use ($action, $body) {
+    if ($action === 'contact') {
+        return [
+            'db' => flow_submit_contact($db, $body),
+            'out' => 'Mensaje enviado. Te contactaremos pronto.',
+        ];
+    }
+
     if ($action === 'profile') {
         $user = flow_require($db);
         $db = flow_update_profile($db, $user, $body);

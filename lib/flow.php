@@ -484,7 +484,7 @@ function flow_active_subscription($db, $userId, $offerId)
     ];
 }
 
-function flow_send_mail($db, $to, $subject, $body, $link, $tipo)
+function flow_send_mail($db, $to, $subject, $body, $link, $tipo, $replyTo = '')
 {
     $enabled = flow_mail_enabled($db, $tipo);
     $full = $body;
@@ -512,7 +512,12 @@ function flow_send_mail($db, $to, $subject, $body, $link, $tipo)
 
         if ($from !== '') {
             $headers .= 'From: Creova Flow <' . $from . ">\r\n";
-            $headers .= 'Reply-To: ' . $from . "\r\n";
+        }
+
+        $reply = filter_var($replyTo, FILTER_VALIDATE_EMAIL) ? $replyTo : $from;
+
+        if ($reply !== '') {
+            $headers .= 'Reply-To: ' . $reply . "\r\n";
         }
 
         $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
@@ -530,6 +535,8 @@ function flow_send_mail($db, $to, $subject, $body, $link, $tipo)
         'INSERT INTO correos (para, asunto, cuerpo, tipo, fecha, enviado, error) VALUES (?, ?, ?, ?, ?, ?, ?)',
         [$to, $subject, $full, $tipo, flow_now(), $sent ? 1 : 0, $error]
     );
+
+    return $sent;
 }
 
 function flow_notify($db, $spec)
@@ -681,6 +688,91 @@ function flow_send_push($db, $item)
             flow_run($db, 'DELETE FROM dispositivo_push WHERE endpoint = ?', [$report->getEndpoint()]);
         }
     }
+}
+
+function flow_submit_contact($db, $input)
+{
+    $nombre = trim((string) ($input['nombre'] ?? ''));
+    $correo = strtolower(trim((string) ($input['correo'] ?? '')));
+    $telefono = trim((string) ($input['telefono'] ?? ''));
+    $asunto = trim((string) ($input['asunto'] ?? ''));
+    $mensaje = trim((string) ($input['mensaje'] ?? ''));
+
+    if (trim((string) ($input['empresa_web'] ?? '')) !== '') {
+        return $db;
+    }
+
+    $last = (int) ($_SESSION['contact_last'] ?? 0);
+
+    if ($last > 0 && (time() - $last) < 45) {
+        throw new FlowError('Espera un momento antes de enviar otro mensaje.', 429);
+    }
+
+    if (strlen($nombre) < 2 || strlen($nombre) > 120) {
+        throw new FlowError('Escribe tu nombre.', 422);
+    }
+
+    if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+        throw new FlowError('Escribe un correo válido.', 422);
+    }
+
+    if ($telefono !== '' && strlen($telefono) > 40) {
+        throw new FlowError('El teléfono es demasiado largo.', 422);
+    }
+
+    if (strlen($asunto) < 3 || strlen($asunto) > 160) {
+        throw new FlowError('Escribe un asunto claro.', 422);
+    }
+
+    if (strlen($mensaje) < 10 || strlen($mensaje) > 4000) {
+        throw new FlowError('El mensaje debe tener al menos 10 caracteres.', 422);
+    }
+
+    if (!flow_mail_enabled($db, 'contacto')) {
+        throw new FlowError('El formulario de contacto está desactivado por ahora.', 503);
+    }
+
+    $cuerpo = "Nombre: {$nombre}\nCorreo: {$correo}\nTeléfono: "
+        . ($telefono !== '' ? $telefono : 'No indicado')
+        . "\n\n{$mensaje}";
+    $titulo = 'Contacto web: ' . flow_cut($asunto, 120);
+    $claveBase = 'contacto:' . sha1($correo . '|' . $asunto . '|' . substr($mensaje, 0, 80) . '|' . date('Y-m-d-H'));
+
+    $destinos = [];
+
+    foreach (flow_admins($db) as $admin) {
+        if (filter_var($admin['correo'], FILTER_VALIDATE_EMAIL)) {
+            $destinos[strtolower($admin['correo'])] = $admin;
+        }
+    }
+
+    if (!$destinos) {
+        $destinos['contacto@dxzsolution.com'] = [
+            'id' => 0,
+            'correo' => 'contacto@dxzsolution.com',
+        ];
+    }
+
+    foreach ($destinos as $admin) {
+        $adminId = (int) ($admin['id'] ?? 0);
+
+        if ($adminId > 0) {
+            flow_notify($db, [
+                'userId' => $adminId,
+                'tipo' => 'comentario',
+                'titulo' => 'Nuevo mensaje de contacto',
+                'mensaje' => $nombre . ' escribió: ' . flow_cut($asunto, 80),
+                'enlace' => 'index.php?seccion=inicio',
+                'clave' => $claveBase . ':' . $adminId,
+            ]);
+        }
+
+        flow_send_mail($db, $admin['correo'], $titulo, $cuerpo, '', 'contacto', $correo);
+    }
+
+    $_SESSION['contact_last'] = time();
+
+    return $db;
 }
 
 function flow_register($db, $input)

@@ -847,6 +847,8 @@ section {
 }
 
 .contact-form {
+    position: relative;
+
     height: 100%;
 
     padding: 28px;
@@ -911,6 +913,15 @@ section {
     gap: 12px;
 
     margin-top: 22px;
+}
+
+.contact-honeypot {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 

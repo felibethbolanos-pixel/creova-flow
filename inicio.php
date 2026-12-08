@@ -1,4 +1,11 @@
+<?php
 
+require __DIR__ . '/lib/flow.php';
+
+flow_boot();
+$contactToken = flow_token();
+
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -19,7 +26,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/landing.css?v=17">
+    <link rel="stylesheet" href="assets/css/landing.css?v=18">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon-192.png">
 
@@ -1295,33 +1302,38 @@
 
             <div class="col-lg-7">
 
-                <form id="contactForm" class="contact-form" novalidate>
+                <form id="contactForm" class="contact-form" novalidate data-token="<?php echo htmlspecialchars($contactToken, ENT_QUOTES, 'UTF-8'); ?>">
 
                     <div class="row g-3">
 
                         <div class="col-md-6">
                             <label for="contactName">Nombre</label>
-                            <input id="contactName" name="nombre" type="text" class="form-control" required autocomplete="name">
+                            <input id="contactName" name="nombre" type="text" class="form-control" required autocomplete="name" maxlength="120">
                         </div>
 
                         <div class="col-md-6">
                             <label for="contactEmail">Correo</label>
-                            <input id="contactEmail" name="correo" type="email" class="form-control" required autocomplete="email">
+                            <input id="contactEmail" name="correo" type="email" class="form-control" required autocomplete="email" maxlength="160">
                         </div>
 
                         <div class="col-md-6">
                             <label for="contactPhone">Teléfono</label>
-                            <input id="contactPhone" name="telefono" type="tel" class="form-control" autocomplete="tel">
+                            <input id="contactPhone" name="telefono" type="tel" class="form-control" autocomplete="tel" maxlength="40">
                         </div>
 
                         <div class="col-md-6">
                             <label for="contactSubject">Asunto</label>
-                            <input id="contactSubject" name="asunto" type="text" class="form-control" required>
+                            <input id="contactSubject" name="asunto" type="text" class="form-control" required maxlength="160">
                         </div>
 
                         <div class="col-12">
                             <label for="contactMessage">Mensaje</label>
-                            <textarea id="contactMessage" name="mensaje" class="form-control" rows="6" required></textarea>
+                            <textarea id="contactMessage" name="mensaje" class="form-control" rows="6" required maxlength="4000"></textarea>
+                        </div>
+
+                        <div class="contact-honeypot" aria-hidden="true">
+                            <label for="contactCompany">Empresa web</label>
+                            <input id="contactCompany" name="empresa_web" type="text" tabindex="-1" autocomplete="off">
                         </div>
 
                     </div>
@@ -1329,7 +1341,7 @@
                     <p id="contactFormAlert" class="contact-form-alert d-none" role="status"></p>
 
                     <div class="contact-form-actions">
-                        <button type="submit" class="btn btn-light-custom">
+                        <button type="submit" id="contactSubmit" class="btn btn-light-custom">
                             Enviar mensaje
                         </button>
                         <a href="acceso.php#registro" class="btn btn-outline-custom">
@@ -1424,42 +1436,82 @@
     (function () {
         const form = document.getElementById("contactForm");
         const alertBox = document.getElementById("contactFormAlert");
+        const submitBtn = document.getElementById("contactSubmit");
 
-        if (form && alertBox) {
-            form.addEventListener("submit", event => {
-                event.preventDefault();
+        if (!form || !alertBox || !submitBtn) {
+            return;
+        }
 
-                if (!form.checkValidity()) {
-                    alertBox.classList.remove("d-none", "is-ok");
-                    alertBox.classList.add("is-error");
-                    alertBox.textContent = "Completa los campos obligatorios para enviar el mensaje.";
-                    form.reportValidity();
-                    return;
+        let token = form.getAttribute("data-token") || "";
+
+        function showAlert(message, ok) {
+            alertBox.textContent = message || "";
+            alertBox.classList.toggle("d-none", !message);
+            alertBox.classList.toggle("is-ok", Boolean(ok));
+            alertBox.classList.toggle("is-error", Boolean(message) && !ok);
+        }
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            showAlert("");
+
+            if (!form.checkValidity()) {
+                showAlert("Completa los campos obligatorios para enviar el mensaje.", false);
+                form.reportValidity();
+                return;
+            }
+
+            const payload = {
+                nombre: document.getElementById("contactName").value.trim(),
+                correo: document.getElementById("contactEmail").value.trim(),
+                telefono: document.getElementById("contactPhone").value.trim(),
+                asunto: document.getElementById("contactSubject").value.trim(),
+                mensaje: document.getElementById("contactMessage").value.trim(),
+                empresa_web: document.getElementById("contactCompany").value.trim()
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Enviando...";
+
+            try {
+                const response = await fetch("api/index.php?action=contact", {
+                    method: "POST",
+                    headers: {
+                        "Accept": "application/json",
+                        "Content-Type": "application/json",
+                        "X-Creova-Token": token
+                    },
+                    credentials: "same-origin",
+                    body: JSON.stringify(payload)
+                });
+
+                const raw = await response.text();
+                let data = {};
+
+                try {
+                    data = JSON.parse(raw);
+                } catch (error) {
+                    throw new Error("No se pudo leer la respuesta del servidor.");
                 }
 
-                const nombre = document.getElementById("contactName").value.trim();
-                const correo = document.getElementById("contactEmail").value.trim();
-                const telefono = document.getElementById("contactPhone").value.trim();
-                const asunto = document.getElementById("contactSubject").value.trim();
-                const mensaje = document.getElementById("contactMessage").value.trim();
-                const body = [
-                    "Nombre: " + nombre,
-                    "Correo: " + correo,
-                    "Teléfono: " + (telefono || "No indicado"),
-                    "",
-                    mensaje
-                ].join("\n");
+                if (data.token) {
+                    token = data.token;
+                    form.setAttribute("data-token", token);
+                }
 
-                window.location.href = "mailto:contacto@dxzsolution.com"
-                    + "?subject=" + encodeURIComponent("Creova Flow · " + asunto)
-                    + "&body=" + encodeURIComponent(body);
+                if (!response.ok || data.success === false) {
+                    throw new Error(data.message || "No se pudo enviar el mensaje.");
+                }
 
-                alertBox.classList.remove("d-none", "is-error");
-                alertBox.classList.add("is-ok");
-                alertBox.textContent = "Se abrió tu correo para enviar el mensaje. Si no se abre, escribe a contacto@dxzsolution.com.";
                 form.reset();
-            });
-        }
+                showAlert(data.message || "Mensaje enviado. Te contactaremos pronto.", true);
+            } catch (error) {
+                showAlert(error.message || "No se pudo enviar el mensaje.", false);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Enviar mensaje";
+            }
+        });
     })();
 </script>
 

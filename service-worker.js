@@ -1,15 +1,15 @@
-const CACHE_NAME = "creova-flow-v21";
+const CACHE_NAME = "creova-flow-v22";
 
 const PRECACHE = [
-    ["./inicio.php", "./inicio.php?v=17"],
-    ["./shell-admin.html", "./shell-admin.html?v=15"],
+    ["./inicio.php", "./inicio.php?v=18"],
+    ["./shell-admin.html", "./shell-admin.html?v=17"],
     ["./shell-portal.html", "./shell-portal.html?v=13"],
     ["./shell-acceso.html", "./shell-acceso.html?v=12"],
     ["./offline.html", "./offline.html?v=12"],
     ["./manifest.json", "./manifest.json?v=12"],
     ["./assets/css/style.css", "./assets/css/style.css?v=12"],
     ["./assets/css/bootstrap.min.css", "./assets/css/bootstrap.min.css?v=12"],
-    ["./assets/css/landing.css", "./assets/css/landing.css?v=17"],
+    ["./assets/css/landing.css", "./assets/css/landing.css?v=18"],
     ["./assets/js/bootstrap.bundle.min.js", "./assets/js/bootstrap.bundle.min.js?v=12"],
     ["./assets/js/flow.js?v=14", "./assets/js/flow.js?v=14"],
     ["./assets/js/admin.js?v=16", "./assets/js/admin.js?v=16"],
