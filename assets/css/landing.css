@@ -435,31 +435,31 @@ section {
 
     font-size: 12px;
 
-    margin-bottom: 35px;
+    margin-bottom: 18px;
 }
 
-.service-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.service-media {
+    overflow: hidden;
 
-    width: 46px;
-    height: 46px;
+    width: 100%;
+    aspect-ratio: 16 / 10;
 
-    background: #262626;
+    margin-bottom: 22px;
 
     border: 1px solid var(--cf-border);
 
-    border-radius: 13px;
+    border-radius: 14px;
 
-    margin-bottom: 25px;
+    background: #111;
 }
 
-.service-icon svg {
-    width: 21px;
-    height: 21px;
+.service-media img {
+    display: block;
 
-    stroke: #fff;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
 }
 
 .service-card h3 {

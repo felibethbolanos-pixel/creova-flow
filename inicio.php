@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/landing.css?v=8">
+    <link rel="stylesheet" href="assets/css/landing.css?v=13">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon-192.png">
 
@@ -359,21 +359,9 @@
                         01
                     </div>
 
-                    <div class="service-icon">
-
-                        <svg viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-
-                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-
-                            <path d="m10 9 5 3-5 3z"></path>
-
-                        </svg>
-
+                    <div class="service-media">
+                        <img src="assets/images/service-video.jpg"
+                            alt="Producción de video en Creova Flow">
                     </div>
 
                     <h3>
@@ -399,23 +387,9 @@
                         02
                     </div>
 
-                    <div class="service-icon">
-
-                        <svg viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-
-                            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-
-                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-
-                            <path d="m21 15-5-5L5 21"></path>
-
-                        </svg>
-
+                    <div class="service-media">
+                        <img src="assets/images/service-image.jpg"
+                            alt="Diseño de imágenes en Creova Flow">
                     </div>
 
                     <h3>
@@ -440,23 +414,9 @@
                         03
                     </div>
 
-                    <div class="service-icon">
-
-                        <svg viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-
-                            <path d="m12 3 9 5-9 5-9-5z"></path>
-
-                            <path d="m3 12 9 5 9-5"></path>
-
-                            <path d="m3 16 9 5 9-5"></path>
-
-                        </svg>
-
+                    <div class="service-media">
+                        <img src="assets/images/service-3d.jpg"
+                            alt="Modelado 3D en Creova Flow">
                     </div>
 
                     <h3>
@@ -481,19 +441,9 @@
                         04
                     </div>
 
-                    <div class="service-icon">
-
-                        <svg viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-
-                            <path d="M2 12h3l3-8 5 16 3-8h3"></path>
-
-                        </svg>
-
+                    <div class="service-media">
+                        <img src="assets/images/service-audio.jpg"
+                            alt="Producción de audio en Creova Flow">
                     </div>
 
                     <h3>
@@ -518,21 +468,9 @@
                         05
                     </div>
 
-                    <div class="service-icon">
-
-                        <svg viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-
-                            <circle cx="12" cy="12" r="9"></circle>
-
-                            <path d="m10 8 6 4-6 4z"></path>
-
-                        </svg>
-
+                    <div class="service-media">
+                        <img src="assets/images/service-animation.jpg"
+                            alt="Animación en Creova Flow">
                     </div>
 
                     <h3>
@@ -556,27 +494,9 @@
                         06
                     </div>
 
-                    <div class="service-icon">
-
-                        <svg viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-
-                            <path d="M4 19V5"></path>
-
-                            <path d="M4 19h16"></path>
-
-                            <path d="M8 16v-5"></path>
-
-                            <path d="M12 16V8"></path>
-
-                            <path d="M16 16v-3"></path>
-
-                        </svg>
-
+                    <div class="service-media">
+                        <img src="assets/images/service-data.png"
+                            alt="Análisis de datos en Creova Flow">
                     </div>
 
                     <h3>
@@ -601,27 +521,9 @@
                         07
                     </div>
 
-                    <div class="service-icon">
-
-                        <svg viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-
-                            <path d="M12 3v3"></path>
-
-                            <path d="M12 18v3"></path>
-
-                            <path d="M3 12h3"></path>
-
-                            <path d="M18 12h3"></path>
-
-                            <circle cx="12" cy="12" r="5"></circle>
-
-                        </svg>
-
+                    <div class="service-media">
+                        <img src="assets/images/service-ai.jpg"
+                            alt="Creatividad con IA en Creova Flow">
                     </div>
 
                     <h3>

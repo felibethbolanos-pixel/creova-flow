@@ -1,7 +1,7 @@
-const CACHE_NAME = "creova-flow-v16";
+const CACHE_NAME = "creova-flow-v17";
 
 const PRECACHE = [
-    ["./inicio.php", "./inicio.php?v=12"],
+    ["./inicio.php", "./inicio.php?v=13"],
     ["./shell-admin.html", "./shell-admin.html?v=15"],
     ["./shell-portal.html", "./shell-portal.html?v=13"],
     ["./shell-acceso.html", "./shell-acceso.html?v=12"],
@@ -9,7 +9,7 @@ const PRECACHE = [
     ["./manifest.json", "./manifest.json?v=12"],
     ["./assets/css/style.css", "./assets/css/style.css?v=12"],
     ["./assets/css/bootstrap.min.css", "./assets/css/bootstrap.min.css?v=12"],
-    ["./assets/css/landing.css", "./assets/css/landing.css?v=12"],
+    ["./assets/css/landing.css", "./assets/css/landing.css?v=13"],
     ["./assets/js/bootstrap.bundle.min.js", "./assets/js/bootstrap.bundle.min.js?v=12"],
     ["./assets/js/flow.js?v=14", "./assets/js/flow.js?v=14"],
     ["./assets/js/admin.js?v=16", "./assets/js/admin.js?v=16"],
@@ -20,6 +20,13 @@ const PRECACHE = [
     ["./assets/images/portfolio-video.jpg", "./assets/images/portfolio-video.jpg?v=12"],
     ["./assets/images/portfolio-image.jpg", "./assets/images/portfolio-image.jpg?v=12"],
     ["./assets/images/portfolio-3d.jpg", "./assets/images/portfolio-3d.jpg?v=12"],
+    ["./assets/images/service-video.jpg", "./assets/images/service-video.jpg?v=13"],
+    ["./assets/images/service-image.jpg", "./assets/images/service-image.jpg?v=13"],
+    ["./assets/images/service-3d.jpg", "./assets/images/service-3d.jpg?v=13"],
+    ["./assets/images/service-audio.jpg", "./assets/images/service-audio.jpg?v=13"],
+    ["./assets/images/service-animation.jpg", "./assets/images/service-animation.jpg?v=13"],
+    ["./assets/images/service-data.png", "./assets/images/service-data.png?v=13"],
+    ["./assets/images/service-ai.jpg", "./assets/images/service-ai.jpg?v=13"],
     ["./icons/icon-192.png", "./icons/icon-192.png?v=12"],
     ["./icons/icon-512.png", "./icons/icon-512.png?v=12"]
 ];
