@@ -26,7 +26,7 @@ $contactToken = flow_token();
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/landing.css?v=18">
+    <link rel="stylesheet" href="assets/css/landing.css?v=22">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon-192.png">
 
@@ -222,8 +222,8 @@ $contactToken = flow_token();
             <p>
 
                 Exploramos diferentes formas de crear contenido
-                digital, desde producción audiovisual hasta
-                diseño y experiencias tridimensionales.
+                digital: video, diseño, modelado 3D y
+                análisis de datos.
 
             </p>
 
@@ -233,14 +233,14 @@ $contactToken = flow_token();
         <div class="row g-4">
 
 
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-3">
 
                 <article class="portfolio-card">
 
                     <div class="portfolio-image">
 
-                        <img src="assets/images/portfolio-video.jpg"
-                            alt="Proyecto de producción audiovisual"
+                        <img src="assets/images/portfolio-video.jpg?v=21"
+                            alt="Proyecto de producción de video"
                             loading="lazy">
 
                     </div>
@@ -252,12 +252,16 @@ $contactToken = flow_token();
                         </div>
 
                         <h3>
-                            Producción audiovisual
+                            Producción de video
                         </h3>
 
                         <p>
-                            Contenido visual para comunicar
-                            ideas, productos y marcas.
+                            Creación, edición y postproducción
+                            audiovisual con apoyo de IA.
+                        </p>
+
+                        <p class="portfolio-tech">
+                            Tecnologías: Premiere / DaVinci · IA · VFX
                         </p>
 
                     </div>
@@ -267,14 +271,14 @@ $contactToken = flow_token();
             </div>
 
 
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-3">
 
                 <article class="portfolio-card">
 
                     <div class="portfolio-image">
 
-                        <img src="assets/images/portfolio-image.jpg"
-                            alt="Proyecto de diseño digital"
+                        <img src="assets/images/portfolio-image.jpg?v=21"
+                            alt="Proyecto de diseño de imágenes"
                             loading="lazy">
 
                     </div>
@@ -286,12 +290,16 @@ $contactToken = flow_token();
                         </div>
 
                         <h3>
-                            Arte digital
+                            Diseño de imágenes
                         </h3>
 
                         <p>
-                            Imágenes y propuestas visuales
-                            para proyectos creativos.
+                            Generación y edición de imágenes
+                            originales con inteligencia artificial.
+                        </p>
+
+                        <p class="portfolio-tech">
+                            Tecnologías: IA generativa · Color · Retoque
                         </p>
 
                     </div>
@@ -301,14 +309,14 @@ $contactToken = flow_token();
             </div>
 
 
-            <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-3">
 
                 <article class="portfolio-card">
 
                     <div class="portfolio-image">
 
-                        <img src="assets/images/portfolio-3d.jpg"
-                            alt="Proyecto de modelado tridimensional"
+                        <img src="assets/images/portfolio-3d.jpg?v=21"
+                            alt="Proyecto de modelado 3D"
                             loading="lazy">
 
                     </div>
@@ -316,16 +324,58 @@ $contactToken = flow_token();
                     <div class="portfolio-content">
 
                         <div class="portfolio-category">
-                            3D · Experiencias
+                            3D · Modelado
                         </div>
 
                         <h3>
-                            Modelado tridimensional
+                            Modelado 3D
                         </h3>
 
                         <p>
-                            Objetos, escenarios y experiencias
-                            digitales en tres dimensiones.
+                            Creación de modelos, objetos y
+                            personajes tridimensionales.
+                        </p>
+
+                        <p class="portfolio-tech">
+                            Tecnologías: Blender · Modelado · Render
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <article class="portfolio-card">
+
+                    <div class="portfolio-image">
+
+                        <img src="assets/images/portfolio-data.jpg?v=21"
+                            alt="Proyecto de análisis de datos"
+                            loading="lazy">
+
+                    </div>
+
+                    <div class="portfolio-content">
+
+                        <div class="portfolio-category">
+                            Datos · Análisis
+                        </div>
+
+                        <h3>
+                            Análisis de datos
+                        </h3>
+
+                        <p>
+                            Tableros e indicadores para leer
+                            resultados y decidir el siguiente paso.
+                        </p>
+
+                        <p class="portfolio-tech">
+                            Tecnologías: Dashboards · BI · Visualización
                         </p>
 
                     </div>
@@ -371,191 +421,101 @@ $contactToken = flow_token();
         <div class="row g-3">
 
             <div class="col-md-6 col-lg-4">
-
                 <article class="service-card">
-
-                    <div class="service-number">
-                        01
+                    <div class="service-number">01</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                            <path d="m10 9 5 3-5 3z"></path>
+                        </svg>
                     </div>
-
-                    <div class="service-media">
-                        <img src="assets/images/service-video.jpg"
-                            alt="Producción de video en Creova Flow">
-                    </div>
-
-                    <h3>
-                        Producción de video
-                    </h3>
-
-                    <p>
-                        Videos promocionales, contenido
-                        audiovisual y publicidad digital.
-                    </p>
-
+                    <h3>Producción de video</h3>
                 </article>
-
-            </div>
-
-
-
-            <div class="col-md-6 col-lg-4">
-
-                <article class="service-card">
-
-                    <div class="service-number">
-                        02
-                    </div>
-
-                    <div class="service-media">
-                        <img src="assets/images/service-image.jpg"
-                            alt="Diseño de imágenes en Creova Flow">
-                    </div>
-
-                    <h3>
-                        Diseño de imágenes
-                    </h3>
-
-                    <p>
-                        Arte digital, imágenes creativas
-                        y contenido visual para marcas.
-                    </p>
-
-                </article>
-
-            </div>
-
-
-            <div class="col-md-6 col-lg-4">
-
-                <article class="service-card">
-
-                    <div class="service-number">
-                        03
-                    </div>
-
-                    <div class="service-media">
-                        <img src="assets/images/service-3d.jpg"
-                            alt="Modelado 3D en Creova Flow">
-                    </div>
-
-                    <h3>
-                        Modelado 3D
-                    </h3>
-
-                    <p>
-                        Creación de modelos, objetos,
-                        escenarios y recursos tridimensionales.
-                    </p>
-
-                </article>
-
-            </div>
-
-
-            <div class="col-md-6 col-lg-4">
-
-                <article class="service-card">
-
-                    <div class="service-number">
-                        04
-                    </div>
-
-                    <div class="service-media">
-                        <img src="assets/images/service-audio.jpg"
-                            alt="Producción de audio en Creova Flow">
-                    </div>
-
-                    <h3>
-                        Producción de audio
-                    </h3>
-
-                    <p>
-                        Edición, efectos sonoros y
-                        contenido de audio digital.
-                    </p>
-
-                </article>
-
-            </div>
-
-
-            <div class="col-md-6 col-lg-4">
-
-                <article class="service-card">
-
-                    <div class="service-number">
-                        05
-                    </div>
-
-                    <div class="service-media">
-                        <img src="assets/images/service-animation.jpg"
-                            alt="Animación en Creova Flow">
-                    </div>
-
-                    <h3>
-                        Animación
-                    </h3>
-
-                    <p>
-                        Animaciones 2D, 3D y contenido
-                        visual en movimiento.
-                    </p>
-
-                </article>
-
             </div>
 
             <div class="col-md-6 col-lg-4">
-
                 <article class="service-card">
-
-                    <div class="service-number">
-                        06
+                    <div class="service-number">02</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <path d="m21 15-5-5L5 21"></path>
+                        </svg>
                     </div>
-
-                    <div class="service-media">
-                        <img src="assets/images/service-data.png"
-                            alt="Análisis de datos en Creova Flow">
-                    </div>
-
-                    <h3>
-                        Análisis de datos
-                    </h3>
-
-                    <p>
-                        Lectura del avance y de los
-                        resultados para decidir el siguiente paso.
-                    </p>
-
+                    <h3>Diseño de imágenes</h3>
                 </article>
-
             </div>
 
+            <div class="col-md-6 col-lg-4">
+                <article class="service-card">
+                    <div class="service-number">03</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3 9 5-9 5-9-5z"></path>
+                            <path d="m3 12 9 5 9-5"></path>
+                            <path d="m3 16 9 5 9-5"></path>
+                        </svg>
+                    </div>
+                    <h3>Modelado 3D</h3>
+                </article>
+            </div>
 
             <div class="col-md-6 col-lg-4">
-
                 <article class="service-card">
-
-                    <div class="service-number">
-                        07
+                    <div class="service-number">04</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12h3l3-8 5 16 3-8h3"></path>
+                        </svg>
                     </div>
-
-                    <div class="service-media">
-                        <img src="assets/images/service-ai.jpg"
-                            alt="Creatividad con IA en Creova Flow">
-                    </div>
-
-                    <h3>
-                        Creatividad con IA
-                    </h3>
-
-                    <p>
-                        Ideas, conceptos y contenido
-                        generado con herramientas inteligentes.
-                    </p>
-
+                    <h3>Producción de audio</h3>
                 </article>
+            </div>
 
+            <div class="col-md-6 col-lg-4">
+                <article class="service-card">
+                    <div class="service-number">05</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="m10 8 6 4-6 4z"></path>
+                        </svg>
+                    </div>
+                    <h3>Animación</h3>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="service-card">
+                    <div class="service-number">06</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19V5"></path>
+                            <path d="M4 19h16"></path>
+                            <path d="M8 16v-5"></path>
+                            <path d="M12 16V8"></path>
+                            <path d="M16 16v-3"></path>
+                        </svg>
+                    </div>
+                    <h3>Análisis de datos</h3>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="service-card">
+                    <div class="service-number">07</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v3"></path>
+                            <path d="M12 18v3"></path>
+                            <path d="M3 12h3"></path>
+                            <path d="M18 12h3"></path>
+                            <circle cx="12" cy="12" r="5"></circle>
+                        </svg>
+                    </div>
+                    <h3>Creatividad con IA</h3>
+                </article>
             </div>
 
         </div>
