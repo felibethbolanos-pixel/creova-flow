@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/landing.css?v=13">
+    <link rel="stylesheet" href="assets/css/landing.css?v=14">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon-192.png">
 
@@ -67,6 +67,12 @@
                 <li class="nav-item">
                     <a class="nav-link" href="#servicios">
                         Servicios
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#empresa">
+                        Empresa
                     </a>
                 </li>
 
@@ -546,6 +552,195 @@
 </section>
 
 
+<section id="empresa"
+    class="section about-section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span class="section-label">
+                03 / Empresa
+            </span>
+
+            <h2>
+                Lo que guía
+                a Creova Flow.
+            </h2>
+
+            <p>
+                Somos un estudio creativo que une diseño,
+                producción audiovisual e inteligencia artificial
+                para convertir ideas en experiencias digitales.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+
+                <article class="about-card">
+
+                    <span class="about-label">
+                        Misión
+                    </span>
+
+                    <h3>
+                        Transformar ideas en proyectos
+                        digitales con forma clara.
+                    </h3>
+
+                    <p>
+                        Acompañamos a cada cliente desde la
+                        propuesta hasta la entrega, con contenido
+                        visual, experiencias digitales y
+                        seguimiento organizado del avance.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <article class="about-card">
+
+                    <span class="about-label">
+                        Visión
+                    </span>
+
+                    <h3>
+                        Ser el espacio donde creatividad
+                        y tecnología trabajan juntas.
+                    </h3>
+
+                    <p>
+                        Queremos que cada marca encuentre en
+                        Creova Flow un lugar para crear algo
+                        diferente: diseño, video, audio, 3D
+                        e inteligencia artificial en un mismo flujo.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+
+        <div class="about-values">
+
+            <div class="section-header about-values-header">
+
+                <span class="section-label">
+                    Valores
+                </span>
+
+                <h3>
+                    Criterios que sostenemos
+                    en cada proyecto.
+                </h3>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="value-card">
+
+                        <span class="value-number">
+                            01
+                        </span>
+
+                        <h4>
+                            Creatividad con propósito
+                        </h4>
+
+                        <p>
+                            Cada pieza comunica una idea
+                            y conecta con quien la ve.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="value-card">
+
+                        <span class="value-number">
+                            02
+                        </span>
+
+                        <h4>
+                            Claridad
+                        </h4>
+
+                        <p>
+                            Procesos definidos, comunicación
+                            abierta y avances fáciles de seguir.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="value-card">
+
+                        <span class="value-number">
+                            03
+                        </span>
+
+                        <h4>
+                            Tecnología útil
+                        </h4>
+
+                        <p>
+                            Usamos herramientas digitales e IA
+                            para potenciar el resultado, no para
+                            complicarlo.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="value-card">
+
+                        <span class="value-number">
+                            04
+                        </span>
+
+                        <h4>
+                            Cuidado en la entrega
+                        </h4>
+
+                        <p>
+                            Revisamos el trabajo hasta que
+                            el proyecto quede listo para usarse.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
 <section id="proceso"
     class="section process-section">
 
@@ -554,7 +749,7 @@
         <div class="section-header">
 
             <span class="section-label">
-                03 / Nuestro proceso
+                04 / Nuestro proceso
             </span>
 
             <h2>
@@ -726,7 +921,7 @@
         <div class="section-header">
 
             <span class="section-label">
-                04 / Soluciones
+                05 / Soluciones
             </span>
 
             <h2>
@@ -974,6 +1169,10 @@
 
                     <a href="#servicios">
                         Servicios
+                    </a>
+
+                    <a href="#empresa">
+                        Empresa
                     </a>
 
                     <a href="#contacto">
